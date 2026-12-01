@@ -1,0 +1,297 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فرق الصورتين</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#14082e,#0b0518);color:#f3eefc;font:16px system-ui;line-height:1.55;touch-action:manipulation;padding:clamp(.6rem,3vw,1.3rem)}
+main{max-width:46rem;margin:auto;padding-bottom:2rem}
+.adminBtn{position:fixed;top:.6rem;inset-inline-start:.6rem;z-index:60;background:linear-gradient(90deg,#ff6b81,#ff9f43);color:#2a0d22;font-weight:800;font-size:.85rem;padding:.5rem .8rem;border-radius:.7rem;text-decoration:none;box-shadow:0 4px 16px #0008}
+.top{display:flex;justify-content:center;padding:.2rem 0 .1rem}
+.logo{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(90deg,#ff6b81,#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;font-size:clamp(1.5rem,6.5vw,2.1rem)}
+.logo svg{width:1.15em;height:1.15em;flex:none}
+.sub{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap;margin:.45rem 0 .8rem}
+#stageBadge{background:linear-gradient(90deg,#4a1230,#2a1440);border:1px solid #ff9f43;color:#ffd166;border-radius:999px;padding:.18rem .7rem;font-size:.78rem;font-weight:800}
+.tag{background:#221a4a;border:1px solid #4d3a8f;color:#cfc4f5;border-radius:999px;padding:.18rem .7rem;font-size:.78rem}
+#timer{background:#221a4a;border:1px solid #4d3a8f;color:#fff;border-radius:999px;padding:.18rem .7rem;font-weight:800;font-variant-numeric:tabular-nums;font-size:.9rem}
+#timer[data-urgent=true]{background:#4a1230;border-color:#ff6b81;animation:beat .9s infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+#score{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:0 0 .9rem}
+#score div{display:flex;justify-content:space-between;align-items:center;border-radius:.85rem;padding:.55rem .85rem;font-size:.9rem;font-weight:700}
+#score .h{background:linear-gradient(135deg,#3d1230,#2a0d22);border:1px solid #ff6b81;color:#ffd7e4}
+#score .j{background:linear-gradient(135deg,#062e33,#04202a);border:1px solid #22c1c3;color:#c9f4f1}
+#score strong{font-size:1.3rem;font-variant-numeric:tabular-nums}
+#wins{display:flex;justify-content:center;gap:.5rem;margin:-.4rem 0 .8rem;font-size:.8rem;color:#cfc4f5}
+#wins b{color:#ffe9b3}
+#stage{display:grid;gap:.7rem}
+#stage[hidden]{display:none}
+#photoStatus{margin:.5rem 0;text-align:center;color:#ffe9b3}
+@media(min-width:620px){#stage{grid-template-columns:1fr 1fr}}
+.marks{position:absolute;inset:0;pointer-events:none;z-index:2}
+.mark-c{position:absolute;border-radius:50%;transform:translate(-50%,-50%);animation:mpop .45s ease-out;border:3px solid}
+.mark-c.t-h{border-color:#3aa0ff;box-shadow:0 0 14px #3aa0ff88}
+.mark-c.t-j{border-color:#ff4d5e;box-shadow:0 0 14px #ff4d5e88}
+.mark-r{position:absolute;border:3px dashed #ffd166;border-radius:50%;transform:translate(-50%,-50%);background:#ffd16614;animation:mpop .45s ease-out}
+@keyframes mpop{from{transform:translate(-50%,-50%) scale(1.6);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+figure{margin:0;min-width:0}
+figcaption{display:flex;justify-content:center;gap:.35rem;font-size:.85rem;font-weight:800;margin-bottom:.4rem}
+figure.fa figcaption{color:#ff9dbb}figure.fj figcaption{color:#7fe0dd}
+.tap{position:relative;border-radius:1rem;overflow:hidden;cursor:crosshair;background:#0b0620;outline:3px solid transparent}
+figure.fa .tap{outline-color:#ff6b8155}figure.fj .tap{outline-color:#22c1c355}
+.tap img{display:block;width:100%;height:auto;pointer-events:none}
+.tap.nolock img{opacity:.96}
+.tap.locked img{opacity:.82}
+#counter{margin:.55rem 0 0;text-align:center;color:#a99ad6;font-size:.85rem}
+#note{margin:.35rem 0 0;text-align:center;font-weight:700;color:#ffe9b3;min-height:1.5em;overflow-wrap:anywhere}
+#note.good{color:#7cf2b4}#note.bad{color:#ff8fa8}
+#banner{margin-top:.7rem;text-align:center;padding:.85rem .9rem;border-radius:1rem;background:linear-gradient(135deg,#2a1a55,#1c1140);border:1px solid #4d3a8f}
+#banner.win-h{border-color:#ff6b81}#banner.win-j{border-color:#22c1c3}
+#banner strong{display:block;color:#ff9f43;font-size:1.08rem}
+#banner span{color:#cfc4f5;font-size:.88rem}
+#final{margin-top:.8rem;text-align:center;padding:1.1rem;border-radius:1.2rem;background:linear-gradient(135deg,#3d1a05,#2a1440);border:2px solid #ffd166}
+#final h2{margin:0 0 .3em;color:#ffd166;font-size:1.4rem}
+#final p{color:#ffe9b3;margin:.2em 0;font-size:1rem}
+#roundsBox{margin-top:.8rem;background:#1c1140;border:1px solid #4d3a8f;border-radius:1rem;padding:.7rem;font-size:.82rem}
+#roundsBox h3{margin:0 0 .4em;color:#ff9f43;font-size:.9rem}
+.rd{display:flex;justify-content:space-between;gap:.4rem;padding:.2rem 0;border-bottom:1px dashed #2c2148;color:#cfc4f5}
+.rd:last-child{border-bottom:0}
+.rd b{color:#ffe9b3}
+#countOv{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(11,5,24,.72);backdrop-filter:blur(2px)}
+#countNum{font-size:clamp(5rem,26vw,9rem);font-weight:900;color:#ffd166;text-shadow:0 0 40px #ff9f43aa;animation:cdz .9s ease-out}
+#countLbl{position:absolute;margin-top:clamp(7rem,34vw,12rem);color:#cfc4f5;font-weight:800;font-size:1rem}
+@keyframes cdz{0%{transform:scale(1.9);opacity:0}30%{opacity:1}100%{transform:scale(1);opacity:.95}}
+#wait{margin-top:1rem;text-align:center;color:#a99ad6}
+#wait .p{display:inline-block;width:.55rem;height:.55rem;margin:0 .12rem;background:#ff6b81;border-radius:50%;animation:beat 1s infinite}
+#joinCard{margin-top:1rem;background:#1c1140;border:1px solid #4d3a8f;border-radius:1.1rem;padding:1.2rem;max-width:24rem;margin-inline:auto}
+#joinCard h2{margin:0 0 .2em;font-size:1.1rem;color:#ff9f43;text-align:center}
+#joinCard label{display:block;font-size:.85rem;color:#cfc4f5;margin:.5rem 0 .2rem}
+#joinCard input,button{width:100%;padding:.7rem;font:inherit;border-radius:.6rem;border:1px solid #4d3a8f;background:#140a30;color:#fff}
+#joinCard button{background:linear-gradient(90deg,#ff6b81,#ff9f43);color:#2a0d22;border:0;font-weight:800;cursor:pointer;margin-top:.8rem}
+#teamPick{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.4rem}
+#teamPick .on{outline:3px solid #ffe9b3;font-weight:800}
+#joinNote{text-align:center;color:#ff8fa8;min-height:1.2em;margin:.4em 0 0;font-size:.85rem}
+[hidden]{display:none!important}
+.fx{position:fixed;bottom:.6rem;inset-inline-end:.6rem;z-index:60}
+.fx button{background:#221a4a;border:1px solid #4d3a8f;color:#ffe9b3;border-radius:.7rem;padding:.45rem .7rem;font-size:.85rem;cursor:pointer}
+#sfxBox{position:fixed;bottom:2.8rem;inset-inline-end:.6rem;z-index:60;background:#1c1140;border:1px solid #4d3a8f;border-radius:.9rem;padding:.8rem;font-size:.8rem;width:15rem}
+#sfxBox input[type=range]{width:5.5rem}
+.celebrate{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+.celebrate i{position:absolute;top:-1rem;width:.65rem;height:.65rem;border-radius:50%;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+</style>
+<a class="adminBtn" href="/admin">دخول القائد</a>
+<main>
+<div class="top"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>فرق الصورتين</span></div>
+<div class="sub"><span class="tag" id="team"></span><span class="tag" id="roomInfo"></span><span id="stageBadge">مرحلة ١</span><span id="timer" hidden></span></div>
+<div id="score"><div class="h">فريق ح <strong id="scoreH">٠</strong></div><div class="j">فريق ج <strong id="scoreJ">٠</strong></div></div>
+<p id="wins">جولات الفوز — ح: <b id="winH">٠</b> · ج: <b id="winJ">٠</b></p>
+<p id="photoStatus" role="status" hidden></p>
+<section id="stage" hidden>
+ <figure class="fa"><figcaption>الصورة أ</figcaption><div class="tap" id="canvasA"></div></figure>
+ <figure class="fj"><figcaption>الصورة ب</figcaption><div class="tap" id="canvasB"></div></figure>
+</section>
+<p id="counter"></p>
+<p id="note" role="status"></p>
+<section id="banner" hidden><strong id="banTitle"></strong><span id="banDesc"></span></section>
+<section id="final" hidden><h2 id="finTitle"></h2><p id="finScore"></p><p id="finWins"></p><p id="finRounds"></p></section>
+<section id="roundsBox" hidden><h3>نتائج الجولات</h3><div id="rdList"></div></section>
+<div id="countOv" hidden><div id="countNum"></div><div id="countLbl">استعدوا…</div></div>
+<div class="fx"><button type="button" id="sfxBtn"></button></div>
+<div id="sfxBox" hidden></div>
+<p id="wait" hidden>بانتظار بدء الجولة من القائد <span class="p"></span><span class="p"></span><span class="p"></span></p>
+<section id="joinCard">
+ <h2>انضم إلى فريقك</h2>
+ <p style="text-align:center;color:#cfc4f5;font-size:.85rem;margin:.1em 0 .4em">امسح باركود فريقك من لوحة القائد، أو اختر فريقك واكتب اسمك</p>
+ <div id="teamPick">
+  <button type="button" id="pickH" class="bh" style="color:#ff9dbb">فريق ح</button>
+  <button type="button" id="pickJ" class="bj" style="color:#7fe0dd">فريق ج</button>
+ </div>
+ <label>اسمك</label><input id="name" maxlength="20" placeholder="اكتب اسمك هنا">
+ <button id="joinBtn">انضمام</button>
+ <p id="joinNote"></p>
+</section>
+</main>
+<script src="/sfx.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+FarqAudio.panel($('sfxBtn'),$('sfxBox'));
+let lastEv=0;
+function celebrate(){const d=document.createElement('div');d.className='celebrate';
+ for(let i=0;i<26;i++){const c=document.createElement('i');c.style.left=(Math.random()*100)+'%';
+  c.style.background=['#ff6b81','#ff9f43','#22c1c3','#ffd166'][i%4];c.style.animationDelay=(Math.random()*.9)+'s';d.append(c);}
+ document.body.append(d);setTimeout(()=>d.remove(),3600);}
+function handleEvents(evs){(evs||[]).forEach(e=>{if(e.id<=lastEv)return;lastEv=e.id;
+ if(e.t==='found'){FarqAudio.found();
+  if(e.team==='tie'){note('تعادل — '+e.name+' و'+e.name2+' اكتشفا الفرق في نفس الثانية! نقطة للفريقين','good');return;}
+  const v=lastView&&lastView.rnd;
+  if(v&&v.phase!=='play'){/* الفريق الذي اكتشف أول فرق أخير */}
+  note(''+e.name+' من '+(e.team==='h'?'فريق ح':'فريق ج')+' اكتشف فرقًا!','good');
+ }
+ else if(e.t==='roundEnd'){FarqAudio.stopMusic&&0;FarqAudio.scene('over');
+  if(e.winnerTeam===team)FarqAudio.win();else if(e.winnerTeam)FarqAudio.lose();}
+ else if(e.t==='reveal'){note('كشف القائد الفروق — انظروا للدوائر الذهبية','good');}
+ else if(e.t==='revealClear'){note('');}
+ else if(e.t==='penalty'){if(e.team===team)note('ضغطة خاطئة — -'+digits(e.delta)+' نقاط','bad');}
+ else if(e.t==='roundStart'){FarqAudio.transition();FarqAudio.count();}
+ else if(e.t==='matchEnd'){if(e.winnerTeam===team){FarqAudio.matchWin();celebrate();}
+  else if(e.winnerTeam)FarqAudio.matchLose();else FarqAudio.win();}});}
+const seg=location.pathname.split('/').filter(Boolean);
+let fromTeam=null,fromCode='';
+if(seg[0]==='join'&&['h','j'].includes(seg[1])){fromTeam=seg[1];fromCode=decodeURIComponent(seg[2]||'');}
+let team=fromTeam,code=fromCode,token='',busy=false,timerLeft=null,lastView=null,shown='',shownSig='';
+try{token=fromTeam?(localStorage.getItem('farq:'+fromTeam+':'+fromCode)||''):'';}catch{}
+const digits=n=>Number(n).toLocaleString('ar-SA');
+const AR={'h':'ح','j':'ج'};
+function note(t,kind){const n=$('note');n.textContent=t||'';n.className=kind||'';}
+function paintTeam(){if(!team)return;$('team').textContent='فريق '+AR[team];$('pickH').classList.toggle('on',team==='h');$('pickJ').classList.toggle('on',team==='j');}
+paintTeam();
+$('pickH').onclick=()=>{team='h';paintTeam();};
+$('pickJ').onclick=()=>{team='j';paintTeam();};
+$('joinBtn').onclick=async()=>{
+ const name=$('name').value.trim();
+ if(!team){$('joinNote').textContent='اختر فريقك أولًا';return;}
+ if(!code){$('joinNote').textContent='افتح رابط الفريق من الباركود حتى يكتمل الرمز';return;}
+ $('joinBtn').disabled=true;
+ try{
+  const r=await fetch('/api/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({team,code,name})});
+  const j=await r.json();
+  if(!r.ok)throw new Error(j.error||'تعذّر الانضمام');
+  token=j.token;try{localStorage.setItem('farq:'+team+':'+code,token);}catch{}
+  $('joinCard').hidden=true;note('أهلًا '+j.name+'! طلبك وصل — بانتظار موافقة القائد…','good');poll();
+ }catch(e){$('joinNote').textContent=e.message;}
+ $('joinBtn').disabled=false;
+};
+$('name').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('joinBtn').click();}};
+let serverSkew=0;
+async function api(path,data){
+ const opt={headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(6000)};
+ if(data){opt.method='POST';opt.headers['Content-Type']='application/json';opt.body=JSON.stringify(data);}
+ const r=await fetch(path,opt),j=await r.json();
+ if(!r.ok)throw Object.assign(new Error(j.error||'تعذّر الطلب'),{status:r.status});
+ return j;
+}
+function photoStatus(){
+ const el=$('photoStatus'),v=lastView&&lastView.rnd;
+ const active=v&&v.phase==='play'&&!lastView.finished;
+ const imgs=$('stage').querySelectorAll('img');
+ const message=!active?'':!(v.imgA&&v.imgB)?'بانتظار وصول الصورتين…':
+  Array.from(imgs).some(im=>im.dataset.failed==='1')?'تعذّر تحميل إحدى الصورتين. حدّث الصفحة للمحاولة مرة ثانية.':
+  imgs.length<2||Array.from(imgs).some(im=>!im.complete||!im.naturalWidth)?'جاري تحميل الصورتين…':'';
+ el.textContent=message;el.hidden=!message;
+}
+function drawImage(side,url,circles,reveals){
+ const c=$('canvas'+side);
+ let im=c.querySelector('img');
+ if(!im||im.dataset.src!==url){
+  if(im)im.remove();
+  im=document.createElement('img');im.dataset.src=url;
+  im.alt='صورة '+(side==='A'?'أ':'ب');im.draggable=false;
+  im.onload=photoStatus;
+  im.onerror=()=>{im.dataset.failed='1';photoStatus();};
+  c.prepend(im);im.src=url;
+ }
+ let mk=c.querySelector('.marks');
+ if(!mk){mk=document.createElement('div');mk.className='marks';c.append(mk);}
+ const key=JSON.stringify([circles||[],reveals||[]]);
+ if(mk.dataset.k!==key){
+  mk.dataset.k=key;mk.replaceChildren();
+  const mkEl=(v,cls)=>{const m=document.createElement('div');
+   m.className=cls+(v.team?(' t-'+v.team):'');
+   m.style.left=(v.x/10)+'%';m.style.top=(v.y/7.5)+'%';
+   m.style.width=(v.r*2/10)+'%';m.style.height=(v.r*2/7.5)+'%';mk.append(m);};
+  (reveals||[]).forEach(v=>mkEl(v,'mark-r'));
+  (circles||[]).forEach(v=>mkEl(v,'mark-c'));
+ }
+}
+function paintRounds(list){
+ if(!list||!list.length){$('roundsBox').hidden=true;return;}
+ $('roundsBox').hidden=false;const el=$('rdList');el.replaceChildren();
+ for(const r of list.slice().reverse()){
+  const d=document.createElement('div');d.className='rd';
+  const left=document.createElement('span');left.textContent='جولة '+digits(r.round)+(r.tiebreak?' (حسم)':'');
+  const mid=document.createElement('span');mid.textContent='ح '+digits(r.h)+' · ج '+digits(r.j);
+  const right=document.createElement('b');right.textContent=r.winner;
+  d.append(left,mid,right);el.append(d);
+ }
+}
+function paint(j){
+ lastView=j;
+ $('photoStatus').hidden=true;
+ $('scoreH').textContent=digits(j.score.h);$('scoreJ').textContent=digits(j.score.j);
+ $('winH').textContent=digits(j.wins.h);$('winJ').textContent=digits(j.wins.j);
+ if(j.room)$('roomInfo').textContent='غرفة '+j.room;
+ if(j.rnd)$('stageBadge').textContent='مرحلة '+digits(j.rnd.stage||1);
+ paintRounds(j.rounds);
+ $('countOv').hidden=true;
+ if(j.finished){$('finTitle').textContent=j.finished.winnerTeam?(' الفائز: '+j.finished.winner):' تعادل';
+  $('finScore').textContent='النقاط — ح: '+digits(j.finished.score.h)+' · ج: '+digits(j.finished.score.j);
+  $('finWins').textContent='الجولات — ح: '+digits(j.finished.wins.h)+' · ج: '+digits(j.finished.wins.j);
+  $('finRounds').textContent='عدد الجولات: '+digits(j.finished.rounds);
+  $('final').hidden=false;$('stage').hidden=true;$('timer').hidden=true;$('wait').hidden=true;$('banner').hidden=true;$('counter').textContent='';note('انتهت المباراة');return;}
+ const v=j.rnd;
+ if(!v){$('stage').hidden=true;$('banner').hidden=true;$('timer').hidden=true;$('wait').hidden=!j.finished;note('');$('counter').textContent='';return;}
+ $('wait').hidden=true;$('final').hidden=true;
+ const play=v.phase==='play',count=v.phase==='count',locked=v.phase==='locked'||v.phase==='over';
+ if(j.paused&&!locked){timerLeft=null;$('timer').hidden=true;}
+ if(count){timerLeft=null;$('timer').hidden=false;$('timer').textContent='استعدوا… '+digits(Math.max(1,Math.ceil((v.countLeft||0)/1000)));}
+ else if(play){$('timer').hidden=false;timerLeft=Math.max(0,Math.ceil((v.leftMs||0)/1000));paintTimer();}
+ else{$('timer').hidden=true;timerLeft=null;}
+ paintCount(v);
+ FarqAudio.scene(j.paused?'pause':(count?'count':(play?'play':(j.finished?'final':'over'))));
+ const hasPair=Boolean(v.imgA&&v.imgB);
+ $('stage').hidden=!(hasPair&&(play||locked||count));
+ if(hasPair&&(play||locked||count)){
+  drawImage('A',v.imgA,v.circles,v.reveal);drawImage('B',v.imgB,v.circles,v.reveal);
+ }
+ photoStatus();
+ const canPlay=play&&hasPair&&!j.paused;
+ for(const id of ['canvasA','canvasB'])$(id).classList.toggle('locked',!canPlay);
+ $('counter').textContent=locked?(''):'الفروق الموجودة: '+digits(v.foundN)+' من '+digits(v.total)+' — كل فرق +١٠ نقاط';
+ if(count){if(shown!=='c'){shown='c';$('banner').hidden=true;note('استعدوا… تبدأ الجولة بعد ٣ ٢ ١');}}
+ else if(play){if(shown!=='p'){shown='p';$('banner').hidden=true;note('اعثر على كل الفروق واضغط مكانها في أي صورة');}}
+ else{shown='o';
+  $('banner').hidden=false;
+  $('banner').className=v.winnerTeam===('h')?'win-h':v.winnerTeam==='j'?'win-j':'';
+  $('banTitle').textContent=v.winnerTeam?('فاز '+ (v.winnerTeam==='h'?'فريق ح':'فريق ج') + ' بالجولة'):'انتهت الجولة — تعادل';
+  $('banDesc').textContent='ح: '+digits(v.byTeam?v.byTeam.h:0)+' فروق · ج: '+digits(v.byTeam?v.byTeam.j:0)+' فروق — انتهت الجولة، بانتظار قائد المسابقة';
+  note('');
+ }
+}
+let cdShown=null;
+function paintCount(v){
+ const ov=$('countOv'),el=$('countNum');
+ if(v.phase!=='count'){if(!ov.hidden){ov.hidden=true;cdShown=null;}return;}
+ const left=Math.max(1,Math.ceil(v.countEnds-Date.now()/1000+(serverSkew||0)));
+ if(left!==cdShown){cdShown=left;el.textContent='٠١٢٣٤٥٦٧٨٩'[left]||left;el.style.animation='none';void el.offsetWidth;el.style.animation='';FarqAudio.count();}
+ ov.hidden=false;
+}
+function paintTimer(){const t=$('timer');if(timerLeft==null)return;t.textContent=''+digits(timerLeft)+' ث';t.dataset.urgent=String(timerLeft<=10);
+ if(timerLeft<=10&&timerLeft>0&&lastView&&!lastView.paused&&lastBeep!==timerLeft){lastBeep=timerLeft;FarqAudio.urgent();}}
+setInterval(()=>{if(timerLeft!=null&&timerLeft>0){timerLeft--;paintTimer();}},1000);
+function tap(side,ev){
+ if(busy||!lastView||lastView.paused||!lastView.rnd||lastView.rnd.phase!=='play'||$('stage').hidden)return;
+ const c=$('canvas'+side),im=c.querySelector('img'),r=c.getBoundingClientRect();
+ if(!im||!im.complete||!im.naturalWidth||!r.width||!r.height)return;
+ const x=Math.min(1000,Math.max(0,(ev.clientX-r.left)/r.width*1000));
+ const y=Math.min(750,Math.max(0,(ev.clientY-r.top)/r.height*750));
+ busy=true;
+ api('/api/tap',{x:Math.round(x),y:Math.round(y),img:side.toLowerCase(),round:lastView.rnd.round}).then(j=>{
+  handleEvents(j.events);
+  if(j.rnd&&lastView?.rnd?.round===j.rnd.round)paint({...lastView,rnd:j.rnd,score:j.score||lastView.score});
+  if(j.correct&&j.roundOver)note('فرق صحيح! الجولة انتهت — بانتظار القائد','good');
+  else if(j.correct)note('فرق صحيح! +١٠ نقاط','good');
+  else note('ليس هنا — تابعوا البحث'+(lastView&&lastView.rnd&&lastView.rnd.penalty?' (-'+digits(lastView.rnd.penalty)+')':''),'bad');
+ }).catch(e=>note(e.message,'bad')).finally(()=>busy=false);
+}
+for(const side of ['A','B'])$('canvas'+side).addEventListener('pointerdown',ev=>tap(side,ev));
+async function poll(){
+ if(!token)return;
+ const t0=performance.now();
+ try{const st=await api('/api/state'+(shownSig?'?seen='+encodeURIComponent(shownSig):'')+(shownSig?'&':'?')+'ev='+lastEv);
+ serverSkew=(performance.now()-t0)/2000;
+ if(st.rnd&&st.rnd.now)serverSkew=Date.now()/1000-st.rnd.now;
+ handleEvents(st.events);paint(st);}
+ catch(e){if(e.status===403){token='';try{if(fromTeam)localStorage.removeItem('farq:'+fromTeam+':'+fromCode);}catch{}$('joinCard').hidden=false;note('انتهت جلسة طلبك — سجّل من جديد','bad');}else note('تعذّر الاتصال… نعيد المحاولة','bad');}
+}
+if(token){$('joinCard').hidden=true;poll();}
+setInterval(poll,1100);
+setInterval(()=>{if(lastView&&lastView.rnd&&lastView.rnd.phase==='count')paintCount(lastView.rnd);},250);
+</script></html>

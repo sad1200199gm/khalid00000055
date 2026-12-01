@@ -1,0 +1,286 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فرق الصورتين — لوحة القائد</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#14082e,#0b0518);color:#f3eefc;font:16px system-ui;line-height:1.55;padding:clamp(.6rem,3vw,1.3rem)}
+main{max-width:54rem;margin:auto;padding-bottom:2rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.2rem 0 .6rem}
+h1{margin:0;font-size:clamp(1.2rem,4.5vw,1.6rem);font-weight:900;background:linear-gradient(90deg,#ff6b81,#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{background:#221a4a;border:1px solid #4d3a8f;color:#cfc4f5;border-radius:999px;padding:.18rem .7rem;font-size:.78rem}
+#online{font-weight:800;color:#ffe9b3}
+section{background:#1c1140;border:1px solid #4d3a8f;border-radius:1.1rem;padding:clamp(.8rem,3vw,1.2rem);margin:.7rem 0}
+h2{margin:0 0 .5rem;font-size:1.05rem;color:#ff9f43;font-weight:800}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.5rem}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media(max-width:620px){.teams{grid-template-columns:1fr}}
+.teamCard{border-radius:1rem;padding:.8rem;text-align:center}
+.teamCard.h{background:linear-gradient(135deg,#3d1230,#2a0d22);border:1px solid #ff6b81}
+.teamCard.j{background:linear-gradient(135deg,#062e33,#04202a);border:1px solid #22c1c3}
+.teamCard h3{margin:0 0 .4rem;font-size:1.05rem}
+.teamCard.h h3{color:#ff9dbb}.teamCard.j h3{color:#7fe0dd}
+.teamCard img{width:9rem;height:9rem;background:#fff;border-radius:.7rem;padding:.35rem}
+.teamCard a{display:inline-block;margin-top:.4rem;font-size:.8rem;color:#cfc4f5;word-break:break-all}
+.players{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:center;margin-top:.45rem;min-height:1.4em}
+.pl{font-size:.75rem;background:#140a30;border:1px solid #4d3a8f;border-radius:999px;padding:.12rem .55rem;color:#e7defa}
+.pl.off{opacity:.55}
+.pl button{all:unset;cursor:pointer;margin-inline-start:.25rem;color:#ff8fa8}
+#stage{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.4rem 0}
+@media(max-width:620px){#stage{grid-template-columns:1fr}}
+figure{margin:0;min-width:0}
+figcaption{text-align:center;font-size:.85rem;font-weight:800;margin-bottom:.4rem}
+.fa figcaption{color:#ff9dbb}.fj figcaption{color:#7fe0dd}
+.frame{position:relative;border-radius:1rem;overflow:hidden;background:#0b0620;outline:3px solid transparent}
+.fa .frame{outline-color:#ff6b8155}.fj .frame{outline-color:#22c1c355}
+.frame img{display:block;width:100%;height:auto}
+.marks{position:absolute;inset:0;pointer-events:none;z-index:2}
+.mark-c{position:absolute;border-radius:50%;transform:translate(-50%,-50%);border:3px solid}
+.mark-c.t-h{border-color:#3aa0ff;box-shadow:0 0 14px #3aa0ff88}
+.mark-c.t-j{border-color:#ff4d5e;box-shadow:0 0 14px #ff4d5e88}
+.mark-r{position:absolute;border:3px dashed #ffd166;border-radius:50%;transform:translate(-50%,-50%);background:#ffd16614}
+#revealBtn{background:#12304a;border-color:#3aa0ff;color:#bfe0ff;font-weight:800}
+#stageBadgeA{background:linear-gradient(90deg,#4a1230,#2a1440);border:1px solid #ff9f43;color:#ffd166;border-radius:999px;padding:.18rem .7rem;font-size:.78rem;font-weight:800;display:inline-block}
+#timer{display:table;margin:.5rem auto 0;background:#221a4a;border:1px solid #4d3a8f;color:#fff;padding:.2rem .8rem;border-radius:999px;font-weight:800;font-variant-numeric:tabular-nums}
+#timer[data-urgent=true]{background:#4a1230;border-color:#ff6b81;animation:beat .9s infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+#bigCount{display:none;margin:.4rem auto;text-align:center;font-size:clamp(3.2rem,14vw,5.5rem);font-weight:900;color:#ffd166;text-shadow:0 0 30px #ff9f43aa;line-height:1}
+@keyframes cdA{0%{transform:scale(1.7);opacity:0}30%{opacity:1}100%{transform:scale(1);opacity:.95}}
+#note{color:#cfc4f5;min-height:1.4em}
+#note.good{color:#7cf2b4}#note.bad{color:#ff8fa8}
+input{width:5.3rem;background:#140a30;color:#fff;min-height:44px;border:1px solid #4d3a8f;border-radius:.6rem;padding:0 .5rem;font:inherit}
+button{min-height:44px;border:1px solid #4d3a8f;border-radius:.6rem;background:#221a4a;color:#e7defa;font:inherit;padding:0 .95rem;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+#startBtn,#nextBtn{background:linear-gradient(90deg,#ff6b81,#ff9f43);color:#2a0d22;border:0;font-weight:800}
+#endMatchBtn{background:#3d1220;border-color:#ff6b81;color:#ffc2cd}
+#pauseBtn.on{background:#4a3a10;border-color:#ffd166;color:#ffe9b3}
+.scores{display:flex;gap:.5rem;margin:.3rem 0 .5rem;flex-wrap:wrap}
+.scores div{flex:1;min-width:8rem;display:flex;justify-content:space-between;border-radius:.85rem;padding:.5rem .8rem;font-weight:700}
+.scores .h{background:linear-gradient(135deg,#3d1230,#2a0d22);border:1px solid #ff6b81;color:#ffd7e4}
+.scores .j{background:linear-gradient(135deg,#062e33,#04202a);border:1px solid #22c1c3;color:#c9f4f1}
+.scores strong{font-size:1.3rem;font-variant-numeric:tabular-nums}
+#roundResult{margin:.4rem 0;padding:.7rem;border-radius:.9rem;text-align:center;background:#140a30;border:1px solid #4d3a8f}
+#roundResult b{color:#ffd166;font-size:1.05rem}
+.req{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;background:#140a30;border:1px solid #4d3a8f;border-radius:.7rem;padding:.45rem .7rem;margin:.35rem 0}
+.req b{color:#ffe9b3}
+.req .cd{font-variant-numeric:tabular-nums;color:#ff9f43;font-weight:800;min-width:3.2rem}
+.req .ok{background:#173d2c;border-color:#2ec46a;color:#a9f0c8;font-weight:800}
+.req .no{background:#3d1220;border-color:#ff6b81;color:#ffc2cd;font-weight:800}
+#rankBox{margin-top:.5rem;display:grid;gap:.3rem;font-size:.85rem}
+.rk{display:flex;justify-content:space-between;background:#140a30;border:1px solid #2c2148;border-radius:.6rem;padding:.35rem .6rem}
+.rk b{color:#ffe9b3}
+#log{max-height:9rem;overflow:auto;font-size:.82rem;color:#cfc4f5;display:grid;gap:.25rem}
+.kick{font-size:.75rem;min-height:1.7rem;padding:0 .5rem}
+#final{padding:.9rem;border-radius:1rem;text-align:center;background:linear-gradient(135deg,#3d1a05,#2a1440);border:2px solid #ffd166}
+#final h2{color:#ffd166;margin:0 0 .3em}
+#final p{color:#ffe9b3;margin:.15em 0}
+#roundsBox .rd{display:flex;justify-content:space-between;gap:.4rem;padding:.2rem 0;border-bottom:1px dashed #2c2148;color:#cfc4f5;font-size:.82rem}
+.fx{position:fixed;bottom:.6rem;inset-inline-start:.6rem;z-index:60}
+.fx button{background:#221a4a;border:1px solid #4d3a8f;color:#ffe9b3;border-radius:.7rem;padding:.45rem .7rem;font-size:.85rem;cursor:pointer}
+#sfxBox{position:fixed;bottom:2.8rem;inset-inline-start:.6rem;z-index:60;background:#1c1140;border:1px solid #4d3a8f;border-radius:.9rem;padding:.8rem;font-size:.8rem;width:15rem}
+[hidden]{display:none!important}
+</style>
+<main>
+<div class="fx"><button type="button" id="sfxBtn"></button></div>
+<div id="sfxBox" hidden></div>
+<header><h1>فرق الصورتين — لوحة القائد</h1><div><span class="chip">المتصلون: <span id="online">٠</span></span></div></header>
+
+<section id="roomSec">
+ <h2>الغرفة</h2>
+ <div id="roomBox"><input id="roomName" maxlength="40" placeholder="اسم الغرفة"><button id="roomBtn">إنشاء الغرفة + باركود الفريقين</button></div>
+ <p id="roomNote" class="note" role="status"></p>
+ <div id="roomInfo" hidden>
+  <div class="teams">
+   <div class="teamCard h"><h3>فريق ح</h3><img id="qrH" alt="باركود فريق ح"><a id="linkH" target="_blank"></a><div class="players" id="pH"></div></div>
+   <div class="teamCard j"><h3>فريق ج</h3><img id="qrJ" alt="باركود فريق ج"><a id="linkJ" target="_blank"></a><div class="players" id="pJ"></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="reqSec" hidden>
+ <h2>طلبات الانضمام — موافق أو ارفض (مهلة ٦٠ ثانية)</h2>
+ <div id="reqList"></div>
+</section>
+
+<section>
+ <h2>المباراة <span id="stageBadgeA">مرحلة ١</span></h2>
+ <div class="scores"><div class="h">فريق ح <strong id="scH">٠</strong></div><div class="j">فريق ج <strong id="scJ">٠</strong></div></div>
+ <p style="text-align:center;margin:.1em 0 .5em;color:#cfc4f5">جولات الفوز — ح: <b id="wH" style="color:#ffe9b3">٠</b> · ج: <b id="wJ" style="color:#ffe9b3">٠</b></p>
+ <div id="roundResult" hidden><b id="rrText"></b></div>
+ <div id="stageWrap">
+  <p id="waitNote" class="note">بانتظار بدء الجولة…</p>
+  <div id="stage" hidden>
+   <figure class="fa"><figcaption>الصورة أ</figcaption><div class="frame" id="frA"></div></figure>
+   <figure class="fj"><figcaption>الصورة ب</figcaption><div class="frame" id="frB"></div></figure>
+  </div>
+  <p id="timer" hidden></p>
+  <div id="bigCount"></div>
+ </div>
+ <p id="note" role="status"></p>
+ <div class="row">
+  <label>وقت الجولة <input id="secs" type="number" min="15" max="300" value="90"> ثانية</label>
+  <button id="startBtn">ابدأ الجولة الأولى</button>
+  <button id="nextBtn" hidden>بدء الجولة التالية</button>
+  <button id="endBtn" disabled>إنهاء الجولة</button>
+  <button id="pauseBtn">إيقاف مؤقت</button>
+  <button id="revealBtn" hidden>كشف الفروق </button>
+  <button id="finishBtn">إنهاء المباراة</button>
+  <button id="resetBtn">مباراة جديدة</button>
+ </div>
+</section>
+
+<section id="finalSec" hidden><div id="final"><h2 id="finTitle"></h2><p id="finText"></p></div></section>
+
+<section>
+ <h2>ترتيب اللاعبين</h2>
+ <div id="rankBox"></div>
+</section>
+
+<section>
+ <h2>نتائج الجولات</h2>
+ <div id="roundsBox"><p class="note">ما بدأت الجولات بعد.</p></div>
+</section>
+
+<section>
+ <h2>سجل المباراة</h2>
+ <div id="log"></div>
+</section>
+</main>
+<script src="/sfx.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+FarqAudio.panel($('sfxBtn'),$('sfxBox'));
+let lastEv=0;
+function handleEvents(evs){(evs||[]).forEach(e=>{if(e.id<=lastEv)return;lastEv=e.id;
+ if(e.t==='found'){FarqAudio.found();if(e.team==='tie')note('تعادل — الفريقان اكتشفا الفرق في نفس الثانية (نقطة للفريقين)','good');}
+ else if(e.t==='reveal')note('كشف الفروق ظاهر للجميع ','good');
+ else if(e.t==='revealClear'){note('');}
+ else if(e.t==='roundEnd'){FarqAudio.scene('over');if(e.winnerTeam)FarqAudio.win();else FarqAudio.lose();}
+ else if(e.t==='roundStart'){FarqAudio.transition();FarqAudio.count();}
+ else if(e.t==='matchEnd'){if(e.winnerTeam)FarqAudio.matchWin();else FarqAudio.win();}});}
+const digits=n=>Number(n).toLocaleString('ar-SA');
+const ARH={h:'فريق ح',j:'فريق ج'};
+let reqTimers=[],cdShown=null,serverSkew=0;
+function paintCount(v){
+ const el=$('bigCount');
+ if(!v||v.phase!=='count'){el.style.display='none';cdShown=null;return;}
+ const left=Math.max(1,Math.ceil(v.countEnds-Date.now()/1000+(serverSkew||0)));
+ if(left!==cdShown){cdShown=left;el.textContent='٠١٢٣٤٥٦٧٨٩'[left]||left;el.style.display='block';
+  el.style.animation='none';void el.offsetWidth;el.style.animation='cdA .9s ease-out';FarqAudio.count();}
+}
+function note(t,k){const n=$('note');n.textContent=t||'';n.className=k||'';}
+async function api(path,data){
+ const opt={headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(6000)};
+ if(data)opt.method='POST',opt.body=JSON.stringify(data);
+ const r=await fetch(path,opt),j=await r.json();
+ if(!r.ok)throw Object.assign(new Error(j.error||'تعذّر الطلب'),{status:r.status});
+ return j;
+}
+$('roomBtn').onclick=async()=>{try{await api('/api/room-set',{room:$('roomName').value.trim()});note('الغرفة جاهزة — اعرض باركود الفريقين','good');}catch(e){$('roomNote').textContent=e.message;}};
+$('startBtn').onclick=async()=>{try{await api('/api/round-start',{seconds:Number($('secs').value)||90});note('بدأت الجولة! كل الأجهزة متزامنة','good');}catch(e){note(e.message,'bad');}};
+$('nextBtn').onclick=async()=>{try{await api('/api/round-next',{seconds:Number($('secs').value)||90});note('بدأت الجولة التالية — صور جديدة','good');}catch(e){note(e.message,'bad');}};
+$('endBtn').onclick=async()=>{try{await api('/api/round-end',{});}catch(e){note(e.message,'bad');}};
+$('pauseBtn').onclick=async()=>{try{const j=await api(DATA.paused?'/api/resume':'/api/pause',{});note(j.paused?'المباراة موقوفة مؤقتًا':'استؤنفت المباراة');}catch(e){note(e.message,'bad');}};
+$('finishBtn').onclick=async()=>{if(!confirm('إنهاء المباراة وإعلان النتيجة النهائية؟'))return;try{await api('/api/match-finish',{});note('انتهت المباراة — النتيجة معروضة للجميع','good');}catch(e){note(e.message,'bad');}};
+$('resetBtn').onclick=async()=>{if(!confirm('مباراة جديدة؟ ستُصفّر النقاط والجولات وتُمسح النتيجة النهائية.'))return;try{await api('/api/match-reset',{});note('مباراة جديدة — النقاط صفر','good');}catch(e){note(e.message,'bad');}};
+function setFrame(fr,url,circles,reveals){
+ if(fr.firstElementChild?.getAttribute('src')!==url){
+  const im=document.createElement('img');im.src=url;im.alt='';fr.replaceChildren(im);
+ }
+ let mk=fr.querySelector('.marks');
+ if(!mk){mk=document.createElement('div');mk.className='marks';fr.append(mk);}
+ const key=JSON.stringify([circles||[],reveals||[]]);
+ if(mk.dataset.k!==key){
+  mk.dataset.k=key;mk.replaceChildren();
+  const mkEl=(v,cls)=>{const m=document.createElement('div');
+   m.className=cls+(v.team?(' t-'+v.team):'');
+   m.style.left=(v.x/10)+'%';m.style.top=(v.y/7.5)+'%';
+   m.style.width=(v.r*2/10)+'%';m.style.height=(v.r*2/7.5)+'%';mk.append(m);};
+  (reveals||[]).forEach(v=>mkEl(v,'mark-r'));
+  (circles||[]).forEach(v=>mkEl(v,'mark-c'));
+ }
+}
+$('revealBtn').onclick=async()=>{try{
+ const j=await api(window.__lastRnd&&window.__lastRnd.revealed?'/api/reveal-clear':'/api/reveal',{});
+ note(j.rnd&&j.rnd.revealed?'الكشف ظاهر للجميع الآن ':'أُلغى الكشف');
+}catch(e){note(e.message,'bad');}};
+function tickReq(){const now=Date.now()/1000;for(const r of reqTimers){const left=Math.max(0,60-(now-r.p.asked));r.cd.textContent=left>0?(''+Math.ceil(left)+' ث'):'انتهت المهلة';}}
+setInterval(tickReq,500);
+function paintA(json){
+ $('online').textContent=digits(json.online||0);
+ $('scH').textContent=digits(json.score.h);$('scJ').textContent=digits(json.score.j);
+ $('wH').textContent=digits(json.wins.h);$('wJ').textContent=digits(json.wins.j);
+ if(json.room){$('roomInfo').hidden=false;$('roomBox').hidden=true;
+  if($('qrH').dataset.v!==json.room){$('qrH').dataset.v=json.room;$('qrH').src='/qr/h.png?v='+Date.now();$('qrJ').src='/qr/j.png?v='+Date.now();}
+  $('linkH').textContent='رابط فريق ح';$('linkH').href=json.urls.h;
+  $('linkJ').textContent='رابط فريق ج';$('linkJ').href=json.urls.j;}
+ const mk=(el,list)=>{el.replaceChildren();for(const p of list){const s=document.createElement('span');s.className='pl'+(p.online?'':' off');s.textContent=p.name+(p.online?'':' · غير متصل');const b=document.createElement('button');b.textContent='X';b.title='طرد نهائي';b.onclick=async()=>{if(!confirm('طرد '+p.name+' نهائيًا من اللعبة؟'))return;try{await api('/api/kick',{id:p.id});}catch(e){note(e.message,'bad');}};s.append(b);el.append(s);}};
+ const acc=json.players.filter(p=>p.status==='accepted');
+ mk($('pH'),acc.filter(p=>p.team==='h'));mk($('pJ'),acc.filter(p=>p.team==='j'));
+ const pend=json.players.filter(p=>p.status==='pending');
+ $('reqSec').hidden=!pend.length;
+ const rl=$('reqList');rl.replaceChildren();
+ for(const p of pend){
+  const row=document.createElement('div');row.className='req';
+  const nm=document.createElement('b');nm.textContent=p.name;
+  const tm=document.createElement('span');tm.style.color=p.team==='h'?'#ff9dbb':'#7fe0dd';tm.textContent=ARH[p.team];
+  const cd=document.createElement('span');cd.className='cd';
+  row.append(nm,tm,cd);
+  for(const [txt,dec,cls] of [[' موافق','approved','ok'],['X رفض','rejected','no'],['حذف طرد نهائي','kick','']]){
+   const b=document.createElement('button');b.textContent=txt;b.className=cls;b.style.minHeight='2.2rem';
+   b.onclick=async()=>{try{if(dec==='kick')await api('/api/kick',{id:p.id});else await api('/api/decide',{id:p.id,decision:dec});}catch(e){note(e.message,'bad');}};
+   row.append(b);
+  }
+  rl.append(row);reqTimers.push({cd,p});
+ }
+ // ترتيب اللاعبين
+ const rb=$('rankBox');rb.replaceChildren();
+ if(!acc.length)rb.innerHTML='<p class="note">لا يوجد لاعبون مقبولون بعد.</p>';
+ for(const p of acc){const d=document.createElement('div');d.className='rk';
+  d.innerHTML='<b>'+p.name+'</b><span>'+ARH[p.team]+' · '+digits(p.found)+' فرق · '+(p.online?'متصل':'غير متصل')+'</span>';rb.append(d);}
+ // الجولة
+ const v=window.__lastRnd=(json.rnd||null);
+ if(json.finished){$('finalSec').hidden=false;
+  $('finTitle').textContent=json.finished.winnerTeam?(' الفائز بالمباراة: '+json.finished.winner):' انتهت المباراة بالتعادل';
+  $('finText').textContent='النقاط: ح '+digits(json.finished.score.h)+' · ج '+digits(json.finished.score.j)+' — الجولات: ح '+digits(json.finished.wins.h)+' · ج '+digits(json.finished.wins.j)+' — عدد الجولات: '+digits(json.finished.rounds);}
+ else $('finalSec').hidden=true;
+ if(!v){$('stage').hidden=true;$('waitNote').hidden=false;$('timer').hidden=true;note('');$('revealBtn').hidden=true;$('roundResult').hidden=!json.rounds.length;
+  if(json.rounds.length)$('rrText').textContent='آخر نتيجة: '+json.rounds[json.rounds.length-1].winner;
+  if(json.rounds.length)$('nextBtn').hidden=false,$('startBtn').hidden=true;
+  else $('nextBtn').hidden=true,$('startBtn').hidden=false;}
+ else{
+  $('waitNote').hidden=true;$('stage').hidden=false;
+  const play=v.phase==='play',count=v.phase==='count';
+  const over=v.phase==='locked'||v.phase==='over';
+  $('startBtn').hidden=!(!json.rounds.length&&!play&&!count&&!over);
+  $('nextBtn').hidden=!(over&&json.rounds.length);
+  $('endBtn').disabled=!(play||count);
+  $('pauseBtn').classList.toggle('on',json.paused);
+  $('pauseBtn').textContent=json.paused?'استئناف':'إيقاف مؤقت';
+  $('roundResult').hidden=!over;
+  if(over){const wt=v.winnerTeam;
+   $('rrText').textContent='نتيجة الجولة '+digits(v.round)+': '+(wt?('فاز '+ARH[wt])+' — ح '+digits(v.byTeam.h)+' · ج '+digits(v.byTeam.j):'تعادل — ح '+digits(v.byTeam.h)+' · ج '+digits(v.byTeam.j))+' — بانتظار بدء الجولة التالية';}
+  if(count){$('timer').hidden=true;paintCount(v);}
+  else if(play){$('timer').hidden=false;const L=Math.max(0,Math.ceil((v.leftMs||0)/1000));$('timer').textContent=''+digits(L)+' ث';$('timer').dataset.urgent=String(L<=10);}
+  else $('timer').hidden=true;
+  $('stageBadgeA').textContent='مرحلة '+digits(v.stage||1);
+  if(v.imgA)setFrame($('frA'),v.imgA,v.circles,v.reveal);
+  if(v.imgB)setFrame($('frB'),v.imgB,v.circles,v.reveal);
+  $('revealBtn').hidden=!(play||over);
+  $('revealBtn').textContent=v.revealed?'إلغاء الكشف ':'كشف الفروق ';
+  FarqAudio.scene(json.paused?'pause':(count?'count':(play?'play':'over')));
+  note(play?('الجولة جارية — '+digits(v.foundN)+' من '+digits(v.total)+' فرق وُجدت'):(over?'انتهت الجولة — بانتظار بدء الجولة التالية منك':'استعدوا…'));
+ }
+ // نتائج الجولات
+ const rb2=$('roundsBox');
+ if(json.rounds.length){rb2.replaceChildren();
+  for(const r of json.rounds.slice().reverse()){const d=document.createElement('div');d.className='rd';
+   d.innerHTML='<span>جولة '+digits(r.round)+(r.tiebreak?' (حسم)':'')+'</span><span>ح '+digits(r.h)+' · ج '+digits(r.j)+'</span><b style="color:#ffd166">'+r.winner+'</b>';rb2.append(d);}}
+ else rb2.innerHTML='<p class="note">ما بدأت الجولات بعد.</p>';
+ const lg=$('log');lg.replaceChildren();for(let i=(json.history||[]).length-1;i>=0;i--){const d=document.createElement('div');d.textContent=json.history[i];lg.append(d);}
+}
+async function loop(){try{reqTimers=[];const t0=Date.now();const j=await api('/api/admin?ev='+lastEv);
+ if(j.rnd&&j.rnd.now)serverSkew=t0/1000-j.rnd.now;
+ handleEvents(j.events);paintA(j);tickReq();}catch(e){if(e.status===401)location.href='/admin/login';}}
+loop();
+setInterval(()=>{paintCount(window.__lastRnd);},250);
+setInterval(loop,1000);
+</script></html>
